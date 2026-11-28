@@ -4,19 +4,8 @@
 
 class hkSimdFloat32;
 
-class hkVector4fComparison
+struct hkVector4ComparisonMask
 {
-public:
-    // no_addr static void * operator new(unsigned __int64 _a1, void * _a2);// public missing arg names
-    // no_addr static void * operator new(unsigned __int64 _a1);// public missing arg names
-    // no_addr static void operator delete(void * _a1, void * _a2);// public missing arg names
-    // no_addr static void operator delete(void * _a1, unsigned __int64 _a2);// public missing arg names
-    // no_addr static void * operator new[](unsigned __int64 _a1, void * _a2);// public missing arg names
-    // no_addr static void operator delete[](void * _a1, void * _a2);// public missing arg names
-    class MustEndWithSemiColon
-    {
-    public:
-    };
     enum Mask
     {
         INDEX_W = 0x3,
@@ -40,6 +29,22 @@ public:
         MASK_XYZ = 0x7,
         MASK_XYZW = 0xF
     };
+};
+
+class hkVector4fComparison
+{
+public:
+    // no_addr static void * operator new(unsigned __int64 _a1, void * _a2);// public missing arg names
+    // no_addr static void * operator new(unsigned __int64 _a1);// public missing arg names
+    // no_addr static void operator delete(void * _a1, void * _a2);// public missing arg names
+    // no_addr static void operator delete(void * _a1, unsigned __int64 _a2);// public missing arg names
+    // no_addr static void * operator new[](unsigned __int64 _a1, void * _a2);// public missing arg names
+    // no_addr static void operator delete[](void * _a1, void * _a2);// public missing arg names
+    class MustEndWithSemiColon
+    {
+    public:
+    };
+    typedef hkVector4ComparisonMask::Mask Mask;
 
     static const hkVector4fComparison convert(const union __m128& x);// public RVA = 0x14A440
     static Mask getMaskForComponent(int i);// public RVA = 0xDCE220
