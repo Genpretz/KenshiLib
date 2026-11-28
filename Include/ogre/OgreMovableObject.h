@@ -113,6 +113,13 @@ namespace Ogre {
         /// The memory manager used to allocate the ObjectData.
         ObjectMemoryManager *mObjectMemoryManager;
 
+        /// KenshiLib: the game's OgreMain_x64.dll keeps 8 extra bytes here. Its exported
+        /// MovableObject::setName writes mName at +0x138 while mObjectMemoryManager is at +0x128
+        /// (MovableObject::_notifyAttached), and every Light and Entity field sits 8 bytes later
+        /// than these headers place it without this member. The DLL's IdString is 4 bytes, so the
+        /// DLL was built with NDEBUG and this is not the mCachedAabbOutOfDate debug flag below.
+        void* mKenshiReserved;
+
 #ifndef NDEBUG
         mutable bool mCachedAabbOutOfDate;
 #endif
