@@ -2,6 +2,7 @@
 
 #include <ogre/OgreQuaternion.h>
 #include <locale>
+#include "FoliageSystem.h"
 
 class Item;
 class GameWorld;
@@ -13,12 +14,6 @@ class GameDataContainer;
 class ForgottenGUI;
 class KingOfRenderThread;
 class SharedKing;
-
-// TODO
-namespace FoliageSystem
-{
-	class EntData;
-}
 
 void  showErrorMessage();// RVA = 0x5CC110
 float modMedicalSkill(float skill, Item* equipment, float frameTIME);// RVA = 0x4FC9E0

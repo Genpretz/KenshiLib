@@ -7,6 +7,7 @@
 #include "WorldEventStateQuery.h"
 #include "AI/AI.h"
 #include "AI/Contract.h"
+#include "Dialogue.h"
 
 class GameData;
 class Faction;
@@ -44,15 +45,6 @@ enum WarCampaignEnum
     CONQUER_TOWN,
     DEFEND_TOWN,
     TRADER_VISIT
-};
-
-class CampaignTriggerData
-{
-public:
-    GameData* what; // 0x0 Member
-    int minTime; // 0x8 Member
-    int maxTime; // 0xC Member
-    float chance; // 0x10 Member
 };
 
 class CampaignInstance;
