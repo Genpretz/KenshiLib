@@ -112,6 +112,14 @@ namespace Ogre
 
         RenderOperation         mSharedRenderOperation;
 
+        /// KenshiLib: the game's OgreMain_x64.dll keeps a render queue group here that upstream
+        /// Ogre 2.0 does not have. Its InstanceManager constructor sets this byte to 50
+        /// (RENDER_QUEUE_MAIN), its exported InstanceManager::setRenderQueueGroup(uint8) writes it,
+        /// and buildNewBatch passes it to each new batch. createInstanceManager allocates 0x108
+        /// bytes; without this member these headers lay out 0x100 and every later field 8 bytes
+        /// earlier than the DLL reads it.
+        uint8                   mRenderQueueGroup;
+
         size_t                  mInstancesPerBatch;
         InstancingTechnique     mInstancingTechnique;
         uint16                  mInstancingFlags;       ///< @see InstanceManagerFlags
@@ -290,6 +298,15 @@ namespace Ogre
 
         /** @copydoc InstanceBatch::setStatic */
         void setBatchesAsStatic( bool bStatic );
+
+        /** KenshiLib: exported by the game's OgreMain_x64.dll; upstream Ogre 2.0 does not have it.
+            Stores queueID in mRenderQueueGroup and applies it to every existing batch through
+            InstanceBatch::setRenderQueueGroup; buildNewBatch gives each later batch the same group.
+            The instanced entities keep their own queue group. The game calls it from
+            TownBuildingsManager::makeInstance. The parameter is named after
+            MovableObject::setRenderQueueGroup; the DLL does not record a name.
+        */
+        void setRenderQueueGroup( uint8 queueID );
 
         /** Kees the batch in the dynamic batch list so that it gets updated every frame.
             @See _removeFromDynamicBatchList
