@@ -44,7 +44,7 @@ public:
     };
     */
     // no_addr class CategorisedSet<enum BuildingFunction,Building *>::CategorisedSetIterator<enum BuildingFunction,Building *> getIterator(unsigned int _a1);// public missing arg names
-    std::map<T1, std::set<T2*, std::less<T2*>, Ogre::STLAllocator<T2*, Ogre::GeneralAllocPolicy > >, std::less<T1>, Ogre::STLAllocator<std::pair<T1 const, std::set<T2*, std::less<T2*>, Ogre::STLAllocator<T2*, Ogre::GeneralAllocPolicy > > >, Ogre::GeneralAllocPolicy > > list; // 0x0 Member
+    std::map<T1, std::set<T2, std::less<T2>, Ogre::STLAllocator<T2, Ogre::GeneralAllocPolicy > >, std::less<T1>, Ogre::STLAllocator<std::pair<T1 const, std::set<T2, std::less<T2>, Ogre::STLAllocator<T2, Ogre::GeneralAllocPolicy > > >, Ogre::GeneralAllocPolicy > > list; // 0x0 Member
     // no_addr void CategorisedSet<enum BuildingFunction,Building *>(const class CategorisedSet<enum BuildingFunction,Building *> & _a1);// public missing arg names
     // no_addr void CategorisedSet<enum BuildingFunction,Building *>();// public
     // no_addr void ~CategorisedSet<enum BuildingFunction,Building *>();// public
